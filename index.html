@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atacado JM - Vitrine Virtual</title>
+    <style>
+        :root {
+            --verde-jm: #1b5e3a; 
+            --verde-hover: #14492c;
+            --fundo-site: #f8f9fa;
+            --texto-principal: #333333;
+            --cor-whatsapp: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--fundo-site);
+            color: var(--texto-principal);
+        }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px; 
+        }
+
+        .logo h1 {
+            color: var(--verde-jm);
+            font-size: 20px;
+        }
+
+        /* Novas Redes Sociais no Cabeçalho */
+        .redes-sociais {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icone-rede {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .icone-rede:hover {
+            transform: scale(1.1);
+        }
+
+        .titulo-vitrine {
+            text-align: center;
+            margin: 30px 0 15px 0;
+            color: var(--verde-jm);
+        }
+
+        .filtros {
+            display: flex;
+            gap: 10px;
+            padding: 0 5%;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            scrollbar-width: none; 
+        }
+        .filtros::-webkit-scrollbar {
+            display: none; 
+        }
+
+        .btn-filtro {
+            background-color: #e0e0e0;
+            color: var(--texto-principal);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .btn-filtro.ativo, .btn-filtro:hover {
+            background-color: var(--verde-jm);
+            color: white;
+        }
+
+        .vitrine {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory; 
+            gap: 15px;
+            padding: 10px 5%;
+            padding-bottom: 30px; 
+            scrollbar-width: none; 
+            cursor: grab; 
+        }
+        
+        .vitrine:active {
+            cursor: grabbing; 
+        }
+
+        .vitrine.arrastando {
+            scroll-snap-type: none; 
+            scroll-behavior: auto;
+        }
+        .vitrine.arrastando .card {
+            pointer-events: none; 
+        }
+
+        .vitrine::-webkit-scrollbar {
+            display: none; 
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            min-width: 80vw; 
+            scroll-snap-align: center; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            user-select: none; 
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1 / 1; 
+            object-fit: cover; 
+            background-color: #eee;
+            pointer-events: none; 
+        }
+
+        .card-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .categoria {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .nome-produto {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--texto-principal);
+            line-height: 1.2;
+            min-height: 38px;
+        }
+
+        .preco {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--verde-jm);
+            margin-bottom: 5px;
+        }
+
+        .unidade {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Botão do WhatsApp atualizado com flexbox para o ícone */
+        .btn-whatsapp {
+            background-color: var(--cor-whatsapp);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: auto;
+            font-size: 14px;
+            pointer-events: auto; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        .btn-whatsapp img {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .logo img {
+                height: 50px; 
+            }
+            .logo h1 {
+                font-size: 24px;
+            }
+
+            .vitrine {
+                max-width: 1200px;
+                margin: 0 auto;
+                scroll-snap-type: x mandatory; 
+                scrollbar-width: thin; 
+                scrollbar-color: #cccccc #f1f1f1;
+            }
+            
+            .vitrine::-webkit-scrollbar {
+                display: block;
+                height: 10px;
+            }
+            .vitrine::-webkit-scrollbar-track {
+                background: #f1f1f1;
+                border-radius: 10px;
+            }
+            .vitrine::-webkit-scrollbar-thumb {
+                background: #cccccc;
+                border-radius: 10px;
+            }
+            .vitrine::-webkit-scrollbar-thumb:hover {
+                background: var(--verde-jm);
+            }
+
+            .card {
+                min-width: 280px; 
+                scroll-snap-align: start; 
+            }
+            
+            .filtros {
+                justify-content: center;
+            }
+        }
+
+        footer {
+            background-color: var(--verde-jm);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo Atacado JM">
+            <h1>Atacado JM</h1>
+        </div>
+        
+        <div class="redes-sociais">
+            <a href="https://www.instagram.com/atacadojm.floresta" target="_blank" title="Siga nosso Instagram">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/500px-Instagram_icon.png" alt="Instagram Atacado JM" class="icone-rede">
+            </a>
+            <a href="https://wa.me/5594984230665?text=Olá, vim pelo site e gostaria de atendimento." target="_blank" title="Fale conosco no WhatsApp">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/500px-WhatsApp_icon.png" alt="WhatsApp Atacado JM" class="icone-rede">
+            </a>
+        </div>
+    </header>
+
+    <h2 class="titulo-vitrine">Catálogo de Produtos</h2>
+
+    <div class="filtros">
+        <button class="btn-filtro ativo" onclick="filtrarProdutos('todos', this)">Todos</button>
+        <button class="btn-filtro" onclick="filtrarProdutos('mercearia', this)">Mercearia</button>
+        <button class="btn-filtro" onclick="filtrarProdutos('bebidas', this)">Bebidas</button>
+        <button class="btn-filtro" onclick="filtrarProdutos('limpeza', this)">Limpeza</button>
+    </div>
+
+    <main class="vitrine" id="vitrine-produtos">
+        
+        <div class="card" data-categoria="mercearia">
+            <img src="produtos/arroz-brejeiro.png" alt="Arroz Brejeiro 5kg" class="card-img">
+            <div class="card-info">
+                <span class="categoria">Mercearia</span>
+                <h3 class="nome-produto">Arroz Brejeiro 5kg (Fd c/ 6 un)</h3>
+                <div class="preco">R$ 150,00</div>
+                <div class="unidade">R$ 25,00 por pacote</div>
+                <a href="https://wa.me/5594984230665?text=Olá, vi o Arroz Brejeiro 5kg (Fd c/ 6 un) no site por R$ 150,00 e tenho interesse." target="_blank" class="btn-whatsapp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/500px-WhatsApp_icon.png" alt="WhatsApp"> Pedir pelo WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="mercearia">
+            <img src="produtos/arroz-tio-urbano.png" alt="Arroz Tio Urbano 5kg" class="card-img">
+            <div class="card-info">
+                <span class="categoria">Mercearia</span>
+                <h3 class="nome-produto">Arroz Tio Urbano 5kg (Fd c/ 6 un)</h3>
+                <div class="preco">R$ 140,00</div>
+                <div class="unidade">R$ 23,33 por pacote</div>
+                <a href="https://wa.me/5594984230665?text=Olá, vi o Arroz Tio Urbano 5kg (Fd c/ 6 un) no site por R$ 140,00 e tenho interesse." target="_blank" class="btn-whatsapp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/500px-WhatsApp_icon.png" alt="WhatsApp"> Pedir pelo WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="bebidas">
+            <img src="produtos/cerveja-skol.png" alt="Cerveja Skol 269ml" class="card-img">
+            <div class="card-info">
+                <span class="categoria">Bebidas</span>
+                <h3 class="nome-produto">Cerveja Skol 269ml (Cx c/ 15 un)</h3>
+                <div class="preco">R$ 42,00</div>
+                <div class="unidade">R$ 2,80 por lata</div>
+                <a href="https://wa.me/5594984230665?text=Olá, vi a Cerveja Skol 269ml (Cx c/ 15 un) no site por R$ 42,00 e tenho interesse." target="_blank" class="btn-whatsapp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/500px-WhatsApp_icon.png" alt="WhatsApp"> Pedir pelo WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="bebidas">
+            <img src="produtos/cerveja-antarctica.png" alt="Cerveja Antarctica 269ml" class="card-img">
+            <div class="card-info">
+                <span class="categoria">Bebidas</span>
+                <h3 class="nome-produto">Cerveja Antarctica 269ml (Cx c/ 15 un)</h3>
+                <div class="preco">R$ 43,00</div>
+                <div class="unidade">R$ 2,86 por lata</div>
+                <a href="https://wa.me/5594984230665?text=Olá, vi a Cerveja Antarctica 269ml (Cx c/ 15 un) no site por R$ 43,00 e tenho interesse." target="_blank" class="btn-whatsapp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/500px-WhatsApp_icon.png" alt="WhatsApp"> Pedir pelo WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="limpeza">
+            <img src="produtos/agua-sanitaria-ype-5lt.png" alt="Água Sanitária Ypê 5L" class="card-img">
+            <div class="card-info">
+                <span class="categoria">Limpeza</span>
+                <h3 class="nome-produto">Água Sanitária Ypê 5L</h3>
+                <div class="preco">R$ 20,00</div>
+                <div class="unidade">Venda unitária</div>
+                <a href="https://wa.me/5594984230665?text=Olá, vi a Água Sanitária Ypê 5L no site por R$ 20,00 e tenho interesse." target="_blank" class="btn-whatsapp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/500px-WhatsApp_icon.png" alt="WhatsApp"> Pedir pelo WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="limpeza">
+            <img src="produtos/sabao-em-po-tixan-ype-5kg.png" alt="Sabão em Pó Tixan Ypê 4kg" class="card-img">
+            <div class="card-info">
+                <span class="categoria">Limpeza</span>
+                <h3 class="nome-produto">Sabão em Pó Tixan Ypê 4kg</h3>
+                <div class="preco">R$ 48,00</div>
+                <div class="unidade">Venda unitária</div>
+                <a href="https://wa.me/5594984230665?text=Olá, vi o Sabão em Pó Tixan Ypê 4kg no site por R$ 48,00 e tenho interesse." target="_blank" class="btn-whatsapp">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/500px-WhatsApp_icon.png" alt="WhatsApp"> Pedir pelo WhatsApp
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Atacado JM - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function filtrarProdutos(categoriaDesejada, botaoClicado) {
+            let botoes = document.querySelectorAll('.btn-filtro');
+            botoes.forEach(botao => botao.classList.remove('ativo'));
+            botaoClicado.classList.add('ativo');
+
+            let cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                let categoriaDoCard = card.getAttribute('data-categoria');
+                
+                if (categoriaDesejada === 'todos' || categoriaDesejada === categoriaDoCard) {
+                    card.style.display = 'flex'; 
+                } else {
+                    card.style.display = 'none'; 
+                }
+            });
+            
+            document.getElementById('vitrine-produtos').scrollLeft = 0;
+        }
+
+        const vitrine = document.getElementById('vitrine-produtos');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        vitrine.addEventListener('mousedown', (e) => {
+            isDown = true;
+            vitrine.classList.add('arrastando'); 
+            startX = e.pageX - vitrine.offsetLeft;
+            scrollLeft = vitrine.scrollLeft;
+        });
+
+        vitrine.addEventListener('mouseleave', () => {
+            isDown = false;
+            vitrine.classList.remove('arrastando');
+        });
+
+        vitrine.addEventListener('mouseup', () => {
+            isDown = false;
+            vitrine.classList.remove('arrastando');
+        });
+
+        vitrine.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - vitrine.offsetLeft;
+            const walk = (x - startX) * 1.5; 
+            vitrine.scrollLeft = scrollLeft - walk;
+        });
+
+        vitrine.addEventListener('wheel', (e) => {
+            if (e.deltaY !== 0) {
+                e.preventDefault(); 
+                vitrine.scrollLeft += e.deltaY; 
+            }
+        });
+    </script>
+
+</body>
+</html>
